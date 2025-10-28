@@ -1,41 +1,40 @@
-# Prerequisites
-*.d
+#include <iostream>
+#include <cmath>
+using namespace std;
 
-# Compiled Object files
-*.slo
-*.lo
-*.o
-*.obj
+//function of distance
+double distance (double x1, double y1, double x2, double y2) {
+    return sqrt(pow(x2-x1, 2) + pow(y2-y1, 2));
+}
 
-# Precompiled Headers
-*.gch
-*.pch
+//function of circumference
+double circ(double r) {
+    const double pi = 3.1416;
+    return 2 * pi * r;
+}
 
-# Linker files
-*.ilk
+//function of area
+double ar(double r) {
+    const double pi = 3.1416;
+    return pi * r * r;
+}
 
-# Debugger Files
-*.pdb
+//giving the result of cartesian plane
+int main () {
+    double x1, x2, y1, y2;
+    cout << "Input the center of coordinate (x1, y1): ";
+    cin >> x1 >> y1;
+    cout << "Input the coordinate of circle (x2, y2): ";
+    cin >> x2 >> y2;
+    double r = distance(x1, y1, x2, y2);
+    double diameter = 2 * r;
+    double circumference = circ(r);
+    double area = ar(r);
+    cout << "Data of Cartesian Plane: ";
+    cout << "Radius (r): " << r << endl;
+    cout << "Diameter (d): " << diameter << endl;
+    cout << "Circumeference: " << circ(r) << endl;
+    cout << "Area: " << ar(r) << endl;
 
-# Compiled Dynamic libraries
-*.so
-*.dylib
-*.dll
-
-# Fortran module files
-*.mod
-*.smod
-
-# Compiled Static libraries
-*.lai
-*.la
-*.a
-*.lib
-
-# Executables
-*.exe
-*.out
-*.app
-
-# debug information files
-*.dwo
+    return 0;
+}
